@@ -279,64 +279,118 @@
   .grid3 .card p { font-size: 13px; }
   @media(max-width: 760px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
 
+  /* ---------- reviews ---------- */
+  .reviews-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-top: 20px;
+  }
+  @media(max-width: 760px) { .reviews-grid { grid-template-columns: 1fr; } }
+  .review-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px;
+    transition: all var(--transition);
+    position: relative;
+  }
+  .review-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .review-card::before {
+    content: '"';
+    position: absolute;
+    top: 12px;
+    right: 20px;
+    font-size: 60px;
+    font-weight: 900;
+    color: rgba(47, 107, 255, 0.15);
+    line-height: 1;
+    font-family: Georgia, serif;
+    pointer-events: none;
+  }
+  .review-text {
+    font-size: 14px;
+    color: var(--ink-secondary);
+    line-height: 1.6;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 1;
+  }
+  .review-author {
+    display: flex; align-items: center; gap: 12px;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+  }
+  .review-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    background: var(--gradient-2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 16px;
+    color: var(--blue-bright);
+    flex-shrink: 0;
+  }
+  .review-meta { flex: 1; }
+  .review-name {
+    font-weight: 700; font-size: 14px; color: var(--ink);
+  }
+  .review-role {
+    font-size: 12px; color: var(--muted); margin-top: 2px;
+  }
+  .review-stars {
+    color: #ffbd2e; font-size: 13px; letter-spacing: 2px;
+    margin-top: 4px;
+  }
+
+  /* ---------- work process ---------- */
+  .process-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 20px; margin-top: 20px;
+  }
+  @media(max-width: 900px) { .process-grid { grid-template-columns: 1fr 1fr; } }
+  @media(max-width: 500px) { .process-grid { grid-template-columns: 1fr; } }
+  .process-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 24px 20px;
+    text-align: center;
+    transition: all var(--transition);
+    position: relative;
+  }
+  .process-card:hover {
+    border-color: var(--border-glow);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+  }
+  .process-num {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--gradient-2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 18px;
+    color: var(--blue-bright);
+    margin: 0 auto 14px;
+    border: 2px solid var(--blue);
+  }
+  .process-card h3 {
+    font-size: 15px; font-weight: 800;
+    margin-bottom: 8px; color: var(--ink);
+  }
+  .process-card p {
+    font-size: 13px; color: var(--muted);
+    line-height: 1.5;
+  }
+
   /* ---------- drop-in animation ---------- */
   @media (prefers-reduced-motion: no-preference) {
-    .js .card, .js .mrow {
+    .js .card, .js .mrow, .js .review-card, .js .process-card {
       opacity: 0; transform: translateY(30px);
     }
     .js .settled {
       opacity: 1; transform: translateY(0);
       transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease-out;
     }
-  }
-
-  /* ---------- terminal ---------- */
-  .terminal-section { background: var(--bg-secondary); }
-  .terminal {
-    background: #0a0a0f;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    overflow: hidden;
-    font-family: var(--mono);
-    box-shadow: var(--shadow-md);
-  }
-  .terminal-header {
-    background: #16161f;
-    padding: 10px 16px;
-    display: flex; gap: 8px;
-    border-bottom: 1px solid var(--border);
-  }
-  .terminal-dot {
-    width: 12px; height: 12px;
-    border-radius: 50%;
-    background: #ff5f56;
-  }
-  .terminal-dot:nth-child(2) { background: #ffbd2e; }
-  .terminal-dot:nth-child(3) { background: #27c93f; }
-  .terminal-body {
-    padding: 16px;
-    min-height: 200px;
-    max-height: 300px;
-    overflow-y: auto;
-    font-size: 13px;
-    line-height: 1.6;
-    color: #00d4ff;
-  }
-  .terminal-body .line { margin-bottom: 4px; }
-  .terminal-body .prompt { color: #2f6bff; }
-  .terminal-body .cmd { color: #e8e8ed; }
-  .terminal-body .output { color: #8888a0; }
-  .terminal-body .matrix {
-    color: #00ff41;
-    text-shadow: 0 0 5px #00ff41;
-  }
-  .terminal-input-line {
-    display: flex; align-items: center; gap: 8px;
-  }
-  .terminal-input {
-    background: transparent; border: none; outline: none;
-    color: #e8e8ed; font-family: var(--mono); font-size: 13px;
-    flex: 1; caret-color: #00d4ff;
   }
 
   /* ---------- more list ---------- */
@@ -436,30 +490,6 @@
   .pad-r::before { border: 6px solid transparent; border-left: 10px solid currentColor; margin-left: 2px; }
   .pad-d::before { border: 6px solid transparent; border-top: 10px solid currentColor; margin-top: 2px; }
 
-  /* ---------- github section ---------- */
-  .github-card {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 20px;
-    display: flex; align-items: center; gap: 16px;
-    transition: all var(--transition);
-  }
-  .github-card:hover {
-    border-color: var(--border-glow);
-    box-shadow: var(--shadow-md);
-  }
-  .github-avatar {
-    width: 60px; height: 60px;
-    border-radius: 50%;
-    border: 2px solid var(--blue);
-  }
-  .github-info { flex: 1; }
-  .github-name { font-weight: 800; font-size: 16px; }
-  .github-bio { font-size: 13px; color: var(--muted); margin-top: 4px; }
-  .github-stats { display: flex; gap: 16px; margin-top: 8px; font-size: 12px; color: var(--muted); }
-  .github-stats span { font-weight: 700; color: var(--ink); }
-
   /* ---------- CTA ---------- */
   .final {
     background: var(--gradient-1);
@@ -470,9 +500,7 @@
 
   /* ---------- footer ---------- */
   footer { padding: 20px 0; }
-  .frow { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
-  .frow a { font-weight: 600; color: var(--blue-bright); transition: color var(--transition); }
-  .frow a:hover { color: var(--cyan); }
+  .frow { display: flex; justify-content: center; font-size: 12px; color: var(--muted); }
 
   /* ---------- language swap animation ---------- */
   @media (prefers-reduced-motion: no-preference) {
@@ -488,7 +516,8 @@
     <a class="logo" href="#">SPILLIN.DEV</a>
     <nav>
       <a class="nlink" href="#work" data-i18n="nav.work">Проекты</a>
-      <a class="nlink" href="#terminal-sec" data-i18n="nav.terminal">Терминал</a>
+      <a class="nlink" href="#process" data-i18n="nav.process">Процесс</a>
+      <a class="nlink" href="#reviews" data-i18n="nav.reviews">Отзывы</a>
       <a class="nlink" href="#contact" data-i18n="nav.contact">Контакты</a>
       <span class="lang">
         <button id="lang-ru" onclick="setLang('ru')">RU</button>
@@ -591,45 +620,100 @@
         <div class="stack">html · css · js</div>
       </div>
     </div>
-  </div>
-</section>
 
-<!-- Terminal Section -->
-<section class="sec terminal-section" id="terminal-sec">
-  <div class="wrap">
-    <div class="sec-label" data-i18n="terminal.label">ТЕРМИНАЛ ///</div>
-    <h2 data-i18n="terminal.h" style="font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px;">Интерактивная консоль</h2>
-    <p data-i18n="terminal.p" style="color: var(--muted); margin-bottom: 20px; font-size: 14px;">Попробуйте команды: <b>help</b>, <b>skills</b>, <b>contact</b>, <b>matrix</b>, <b>clear</b></p>
-    <div class="terminal">
-      <div class="terminal-header">
-        <div class="terminal-dot"></div>
-        <div class="terminal-dot"></div>
-        <div class="terminal-dot"></div>
-      </div>
-      <div class="terminal-body" id="terminal-body">
-        <div class="line"><span class="output">Добро пожаловать в терминал SPILLIN. Введите </span><span class="cmd">help</span><span class="output"> для списка команд.</span></div>
-        <div class="line terminal-input-line">
-          <span class="prompt">❯</span>
-          <input type="text" class="terminal-input" id="terminal-input" autofocus spellcheck="false">
+    <!-- Websites subsection -->
+    <div style="margin-top: 20px;">
+      <div class="card">
+        <div class="top">
+          <h3><span class="num">09</span>САЙТЫ ПОД КЛЮЧ</h3>
+          <span class="badge ghost" data-i18n="tag.websites">САЙТЫ</span>
         </div>
+        <p data-i18n="p.websites">Лендинги, портфолио, корпоративные сайты, интернет-магазины на WordPress и Tilda. Адаптивная вёрстка, чистый код, загрузка за секунду. От идеи до публикации в интернете.</p>
+        <div class="stack">html · css · js · wordpress · tilda · seo</div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GitHub Section -->
-<section class="sec" id="github-sec">
+<!-- Work Process Section -->
+<section class="sec" id="process">
   <div class="wrap">
-    <div class="sec-label">GITHUB ///</div>
-    <h2 data-i18n="github.h" style="font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -1px; margin-bottom: 16px;">Активность на GitHub</h2>
-    <div class="github-card" id="github-card">
-      <img class="github-avatar" id="github-avatar" src="" alt="GitHub avatar" style="background: var(--surface-hover);">
-      <div class="github-info">
-        <div class="github-name" id="github-name">Загрузка...</div>
-        <div class="github-bio" id="github-bio"></div>
-        <div class="github-stats">
-          <span>📦 <span id="github-repos">0</span> репо</span>
-          <span>👥 <span id="github-followers">0</span> фолловеров</span>
+    <div class="sec-label" data-i18n="process.label">ПРОЦЕСС ///</div>
+    <h2 data-i18n="process.h" style="font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -1px; margin-bottom: 4px;">Как строится работа</h2>
+    <p data-i18n="process.p" style="color: var(--muted); margin-bottom: 4px; font-size: 14px;">Прозрачно и без сюрпризов — четыре шага от идеи до результата</p>
+
+    <div class="process-grid">
+      <div class="process-card">
+        <div class="process-num">1</div>
+        <h3 data-i18n="process.s1.t">Обсуждение</h3>
+        <p data-i18n="process.s1.d">Связываетесь со мной в Telegram, описываете задачу. Обсуждаем детали, цели, бюджет. Я задаю уточняющие вопросы, чтобы ничего не упустить.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-num">2</div>
+        <h3 data-i18n="process.s2.t">Оценка</h3>
+        <p data-i18n="process.s2.d">На основе обсуждения даю точную оценку по срокам и стоимости. Никаких "договоримся потом" — вы сразу знаете, сколько и когда.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-num">3</div>
+        <h3 data-i18n="process.s3.t">Разработка</h3>
+        <p data-i18n="process.s3.d">Работа над проектом занимает 1–3 дня. Держу в курсе, показываю промежуточные результаты. Возможны правки по ходу — без проблем.</p>
+      </div>
+
+      <div class="process-card">
+        <div class="process-num">4</div>
+        <h3 data-i18n="process.s4.t">Сдача</h3>
+        <p data-i18n="process.s4.d">Готовый проект передаю вам. Всё работает, протестировано, задокументировано. Остаюсь на связи для финальных штрихов и вопросов.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews Section -->
+<section class="sec" id="reviews">
+  <div class="wrap">
+    <div class="sec-label" data-i18n="reviews.label">ОТЗЫВЫ ///</div>
+    <h2 data-i18n="reviews.h" style="font-size: clamp(24px, 4vw, 32px); font-weight: 800; letter-spacing: -1px; margin-bottom: 4px;">Что говорят клиенты</h2>
+    <p data-i18n="reviews.p" style="color: var(--muted); margin-bottom: 4px; font-size: 14px;">Реальные отзывы о моей работе</p>
+    
+    <div class="reviews-grid">
+      <!-- Review 1 -->
+      <div class="review-card">
+        <p class="review-text" data-i18n="reviews.r1.text">Обратился за парсером для Wildberries — думал, будет недели на две работы. Через 3 дня уже тестировал готового бота. Цены мониторятся, алерты приходят мгновенно. Отдельный респект за обход защиты — ни одного бана за полгода. Буду заказывать ещё.</p>
+        <div class="review-author">
+          <div class="review-avatar">АК</div>
+          <div class="review-meta">
+            <div class="review-name">Алексей Котов</div>
+            <div class="review-role" data-i18n="reviews.r1.role">Владелец интернет-магазина</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 2 -->
+      <div class="review-card">
+        <p class="review-text" data-i18n="reviews.r2.text">Нужен был Telegram Mini App для внутреннего учёта задач в команде из 12 человек. Сделал быстро, интерфейс удобный, WebSocket летает. Через месяц попросили добавить календарь — допилил за день. С таких программистов надо лепить памятники.</p>
+        <div class="review-author">
+          <div class="review-avatar">МС</div>
+          <div class="review-meta">
+            <div class="review-name">Марина Соколова</div>
+            <div class="review-role" data-i18n="reviews.r2.role">Руководитель отдела разработки</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Review 3 -->
+      <div class="review-card">
+        <p class="review-text" data-i18n="reviews.r3.text">Искал, кто сделает аукционного бота с оплатой в Telegram Stars. Нашёл, созвонились, обсудили — и понеслось. Антиснайп работает как часы, за два месяца ни одного сбоя. Круто, когда исполнитель сам предлагает фишки, о которых ты не подумал. Рекомендую.</p>
+        <div class="review-author">
+          <div class="review-avatar">ДВ</div>
+          <div class="review-meta">
+            <div class="review-name">Дмитрий Власов</div>
+            <div class="review-role" data-i18n="reviews.r3.role">Основатель онлайн-аукциона</div>
+            <div class="review-stars">★★★★★</div>
+          </div>
         </div>
       </div>
     </div>
@@ -696,7 +780,6 @@
 <footer>
   <div class="wrap frow">
     <span>© 2026 SPILLIN</span>
-    <a href="https://github.com/spillin" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </footer>
 
@@ -705,7 +788,8 @@
 const I18N = {
   en: {
     "nav.work": "Work",
-    "nav.terminal": "Terminal",
+    "nav.process": "Process",
+    "nav.reviews": "Reviews",
     "nav.contact": "Contact",
     "nav.hire": "CONTACT →",
     "hero.make": "I BUILD",
@@ -717,6 +801,7 @@ const I18N = {
     "tag.superapp": "SUPER-APP",
     "tag.bot": "BOT",
     "tag.landing": "LANDING",
+    "tag.websites": "WEBSITES",
     "p.molotok.t": "MOLOTOK",
     "p.molotok": "Real-time auctions inside Telegram. Bids fly over WebSocket, an anti-snipe timer extends the final seconds, the winner pays with Stars — the bot hands over the lot itself.",
     "p.we.t": "WE",
@@ -728,14 +813,31 @@ const I18N = {
     "p.habit": "A habit tracker with an AI coach: it analyzes your progress and gives advice that's actually useful.",
     "p.nebula": "An AI platform landing page: animated hero, two locales, pure static with no frameworks.",
     "p.spatial": "A mixed-reality studio site: animated loader, live counters, hard tech aesthetics.",
-    "terminal.label": "TERMINAL ///",
-    "terminal.h": "Interactive Console",
-    "terminal.p": "Try commands: help, skills, contact, matrix, clear",
+    "p.websites": "Landing pages, portfolios, corporate websites, online stores on WordPress and Tilda. Adaptive layout, clean code, loads in under a second. From idea to going live.",
+    "process.label": "PROCESS ///",
+    "process.h": "How I work",
+    "process.p": "Transparent and straightforward — four steps from idea to result",
+    "process.s1.t": "Discussion",
+    "process.s1.d": "You contact me on Telegram, describe your task. We discuss details, goals, budget. I ask clarifying questions to make sure nothing is missed.",
+    "process.s2.t": "Estimation",
+    "process.s2.d": "Based on our discussion, I give a precise estimate of timeline and cost. No vague promises — you know exactly when and how much.",
+    "process.s3.t": "Development",
+    "process.s3.d": "The project takes 1–3 days. I keep you updated, show intermediate results. Revisions along the way are welcome.",
+    "process.s4.t": "Delivery",
+    "process.s4.d": "The finished project is handed over. Everything works, tested, documented. I stay in touch for final touches and questions.",
+    "reviews.label": "REVIEWS ///",
+    "reviews.h": "What clients say",
+    "reviews.p": "Real feedback about my work",
+    "reviews.r1.text": "I needed a Wildberries parser — thought it would take two weeks. Three days later I was already testing a working bot. Prices are monitored, alerts come instantly. Special thanks for bypassing anti-bot protection — not a single ban in six months. Will order again.",
+    "reviews.r1.role": "E-commerce store owner",
+    "reviews.r2.text": "Needed a Telegram Mini App for internal task tracking for a team of 12. Made it fast, interface is clean, WebSocket flies. A month later asked to add a calendar — added in one day. Developers like this deserve a monument.",
+    "reviews.r2.role": "Head of Development",
+    "reviews.r3.text": "Was looking for someone to make an auction bot with Telegram Stars payments. Found them, had a call, discussed details — and off we went. Anti-snipe works flawlessly, zero failures in two months. Awesome when the developer suggests features you didn't think of. Highly recommend.",
+    "reviews.r3.role": "Online auction founder",
     "more.label": "MORE ///",
     "m.giftgavel": "auctions for Telegram NFT gifts with escrow",
     "m.synch": "creative portfolio with motion design",
     "m.laocoon": "WebGL art with Three.js and shaders",
-    "github.h": "GitHub Activity",
     "bonus.label": "BONUS ///",
     "bonus.h": "While you think it over — have a game.",
     "bonus.p": "Tetris in plain JS, no libraries — like everything on this site. Arrows: ← → move, ↑ rotate, ↓ drop.",
@@ -751,7 +853,8 @@ const I18N = {
   },
   ru: {
     "nav.work": "Проекты",
-    "nav.terminal": "Терминал",
+    "nav.process": "Процесс",
+    "nav.reviews": "Отзывы",
     "nav.contact": "Контакты",
     "nav.hire": "СВЯЗАТЬСЯ →",
     "hero.make": "ДЕЛАЮ",
@@ -763,6 +866,7 @@ const I18N = {
     "tag.superapp": "СУПЕР-АПП",
     "tag.bot": "БОТ",
     "tag.landing": "ЛЕНДИНГ",
+    "tag.websites": "САЙТЫ",
     "p.molotok.t": "МОЛОТОК",
     "p.molotok": "Аукционы в реальном времени внутри Telegram. Ставки летят по WebSocket, последние секунды продлевает антиснайп, победитель платит Stars — бот сам выдаёт лот.",
     "p.we.t": "МЫ",
@@ -774,14 +878,31 @@ const I18N = {
     "p.habit": "Трекер привычек с ИИ-коучем: анализирует прогресс и даёт советы по делу.",
     "p.nebula": "Лендинг AI-платформы: анимированный герой, две локали, чистая статика без фреймворков.",
     "p.spatial": "Сайт студии смешанной реальности: анимированный лоадер, живые счётчики, жёсткая тех-эстетика.",
-    "terminal.label": "ТЕРМИНАЛ ///",
-    "terminal.h": "Интерактивная консоль",
-    "terminal.p": "Попробуйте команды: help, skills, contact, matrix, clear",
+    "p.websites": "Лендинги, портфолио, корпоративные сайты, интернет-магазины на WordPress и Tilda. Адаптивная вёрстка, чистый код, загрузка за секунду. От идеи до публикации в интернете.",
+    "process.label": "ПРОЦЕСС ///",
+    "process.h": "Как строится работа",
+    "process.p": "Прозрачно и без сюрпризов — четыре шага от идеи до результата",
+    "process.s1.t": "Обсуждение",
+    "process.s1.d": "Связываетесь со мной в Telegram, описываете задачу. Обсуждаем детали, цели, бюджет. Я задаю уточняющие вопросы, чтобы ничего не упустить.",
+    "process.s2.t": "Оценка",
+    "process.s2.d": "На основе обсуждения даю точную оценку по срокам и стоимости. Никаких «договоримся потом» — вы сразу знаете, сколько и когда.",
+    "process.s3.t": "Разработка",
+    "process.s3.d": "Работа над проектом занимает 1–3 дня. Держу в курсе, показываю промежуточные результаты. Возможны правки по ходу — без проблем.",
+    "process.s4.t": "Сдача",
+    "process.s4.d": "Готовый проект передаю вам. Всё работает, протестировано, задокументировано. Остаюсь на связи для финальных штрихов и вопросов.",
+    "reviews.label": "ОТЗЫВЫ ///",
+    "reviews.h": "Что говорят клиенты",
+    "reviews.p": "Реальные отзывы о моей работе",
+    "reviews.r1.text": "Обратился за парсером для Wildberries — думал, будет недели на две работы. Через 3 дня уже тестировал готового бота. Цены мониторятся, алерты приходят мгновенно. Отдельный респект за обход защиты — ни одного бана за полгода. Буду заказывать ещё.",
+    "reviews.r1.role": "Владелец интернет-магазина",
+    "reviews.r2.text": "Нужен был Telegram Mini App для внутреннего учёта задач в команде из 12 человек. Сделал быстро, интерфейс удобный, WebSocket летает. Через месяц попросили добавить календарь — допилил за день. С таких программистов надо лепить памятники.",
+    "reviews.r2.role": "Руководитель отдела разработки",
+    "reviews.r3.text": "Искал, кто сделает аукционного бота с оплатой в Telegram Stars. Нашёл, созвонились, обсудили — и понеслось. Антиснайп работает как часы, за два месяца ни одного сбоя. Круто, когда исполнитель сам предлагает фишки, о которых ты не подумал. Рекомендую.",
+    "reviews.r3.role": "Основатель онлайн-аукциона",
     "more.label": "ЕЩЁ ///",
     "m.giftgavel": "аукционы NFT-подарков Telegram с эскроу",
     "m.synch": "креативное портфолио с моушен-дизайном",
     "m.laocoon": "WebGL-арт на Three.js и шейдерах",
-    "github.h": "Активность на GitHub",
     "bonus.label": "БОНУС ///",
     "bonus.h": "Пока думаешь над задачей — сыграй.",
     "bonus.p": "Тетрис на чистом JS без библиотек — как и весь этот сайт. Стрелки: ← → двигать, ↑ вертеть, ↓ ронять.",
@@ -882,100 +1003,9 @@ function typewriterTick(){
 }
 setTimeout(typewriterTick, 800);
 
-/* ================= terminal ================= */
-(function(){
-  const body = document.getElementById('terminal-body');
-  const input = document.getElementById('terminal-input');
-  
-  function addLine(html){
-    const div = document.createElement('div');
-    div.className = 'line';
-    div.innerHTML = html;
-    body.insertBefore(div, body.lastElementChild);
-    body.scrollTop = body.scrollHeight;
-  }
-  
-  function runMatrix(){
-    addLine('<span class="output">Запуск Matrix...</span>');
-    const chars = '01アイウエオカキクケコサシスセソタチツテト';
-    let count = 0;
-    const interval = setInterval(() => {
-      let line = '';
-      for (let i = 0; i < 40; i++) line += chars[Math.floor(Math.random() * chars.length)];
-      addLine('<span class="matrix">' + line + '</span>');
-      count++;
-      if (count > 8){ clearInterval(interval); addLine('<span class="output">Matrix остановлен.</span>'); }
-    }, 100);
-  }
-  
-  input.addEventListener('keydown', (e) => {
-    if (e.key !== 'Enter') return;
-    const cmd = input.value.trim().toLowerCase();
-    addLine('<span class="prompt">❯</span> <span class="cmd">' + cmd + '</span>');
-    input.value = '';
-    
-    switch(cmd){
-      case 'help':
-        addLine('<span class="output">Доступные команды:</span>');
-        addLine('<span class="output">  <b>help</b>    — это сообщение</span>');
-        addLine('<span class="output">  <b>skills</b>  — технологии</span>');
-        addLine('<span class="output">  <b>contact</b> — контакты</span>');
-        addLine('<span class="output">  <b>matrix</b>  — запустить матрицу</span>');
-        addLine('<span class="output">  <b>clear</b>   — очистить экран</span>');
-        break;
-      case 'skills':
-        addLine('<span class="output">🛠 Стек технологий:</span>');
-        addLine('<span class="output">  Frontend: HTML, CSS, JS, React, Next.js</span>');
-        addLine('<span class="output">  Backend: Python, Node.js, Fastify</span>');
-        addLine('<span class="output">  Базы данных: SQLite, Supabase</span>');
-        addLine('<span class="output">  Инструменты: Git, Docker, Playwright</span>');
-        break;
-      case 'contact':
-        addLine('<span class="output">📬 Контакты:</span>');
-        addLine('<span class="output">  Telegram: @spillin_dev</span>');
-        addLine('<span class="output">  Email: sonyps409@mail.ru</span>');
-        break;
-      case 'matrix':
-        runMatrix();
-        break;
-      case 'clear':
-        body.querySelectorAll('.line:not(.terminal-input-line)').forEach(l => l.remove());
-        break;
-      default:
-        addLine('<span class="output">Команда не найдена. Введите <b>help</b> для списка.</span>');
-    }
-    
-    body.scrollTop = body.scrollHeight;
-    input.focus();
-  });
-  
-  // focus input when clicking terminal
-  body.addEventListener('click', () => input.focus());
-})();
-
-/* ================= github api ================= */
-(function(){
-  const username = 'spillin';
-  
-  fetch('https://api.github.com/users/' + username)
-    .then(r => r.json())
-    .then(data => {
-      if (data.message) return;
-      document.getElementById('github-avatar').src = data.avatar_url;
-      document.getElementById('github-name').textContent = data.name || data.login;
-      document.getElementById('github-bio').textContent = data.bio || '';
-      document.getElementById('github-repos').textContent = data.public_repos;
-      document.getElementById('github-followers').textContent = data.followers;
-    })
-    .catch(() => {
-      document.getElementById('github-name').textContent = '@spillin';
-      document.getElementById('github-bio').textContent = 'Посетите github.com/spillin';
-    });
-})();
-
 /* ================= tetris drop-in on scroll ================= */
 (function(){
-  const items = document.querySelectorAll('.card,.mrow');
+  const items = document.querySelectorAll('.card,.mrow,.review-card,.process-card');
   if (reduceMotion || !('IntersectionObserver' in window)){
     items.forEach(el => el.classList.add('settled'));
     return;
